@@ -9,12 +9,20 @@ Control fan speed based on CPU temperature using a GPIO pin. Temp range 45-75°C
 ## Purpose
 This script controls the fan speed of a Raspberry Pi 4 based on the CPU temperature. It defines temperature thresholds and adjusts the PWM values to set the fan speed accordingly. The script continuously monitors the CPU temperature and adjusts the fan speed to maintain it within the specified range, aiming to provide effective cooling while minimizing motor noise.
 
+## Which script
+
+| File | For | Fan range |
+|---|---|---|
+| `rpi4_fan_control_debian13.sh` | the kernel's own hardware PWM, no extra software (Option A). Runs on my own Pi 4 with Debian 13 | 45-75°C |
+| `rpi4_fan_control_debian12_and_older.sh` | the `pigpiod` daemon (Option B). [More about it](UPDATE_2026-04-14_README.md) | 45-75°C |
+| `rpi4_fan_control_production.sh`, `rpi4_fan_control_legacy.sh` | older versions, kept for reference | 45-75°C, 30-70°C |
+
 ## Installation
 
 Due to security changes in newer Linux kernels, GPIO hardware access has changed. Please choose the installation method that matches your operating system version.
 
 
-### Option A: Modern Systems (Debian 12 Bookworm, Debian 13 Trixie & newer)
+### Option A: Modern Systems (Debian 13 Trixie & newer)
 *This version uses the Linux kernel's native hardware PWM interface. It requires zero external software packages and prevents kernel conflicts.*
 
 *(Note: You must reboot your Raspberry Pi after this step for the hardware PWM chip to initialize).*
@@ -23,9 +31,6 @@ Due to security changes in newer Linux kernels, GPIO hardware access has changed
 Add the hardware PWM entry to your config file:
 ```bash
 grep -q "^dtoverlay=pwm,pin=18,func=2" /boot/firmware/config.txt || echo "dtoverlay=pwm,pin=18,func=2" | sudo tee -a /boot/firmware/config.txt
-
-(Note: You must reboot your Raspberry Pi after this step for the hardware PWM chip to initialize).
-
 ```
 
 **2. Download and prepare the script:**
@@ -71,7 +76,7 @@ sudo systemctl status fan_control.service
 
 ---
 
-### Option B: Legacy Systems (Debian 11 Bullseye & older)
+### Option B: Older Systems with `pigpiod` (Debian 12 Bookworm & older)
 
 *This version uses the legacy `pigpiod` daemon. Use this only on older kernels.*
 

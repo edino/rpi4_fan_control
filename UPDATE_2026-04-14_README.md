@@ -1,5 +1,7 @@
 # Raspberry Pi 4 Ultrasonic Fan Control
 
+> This page is about `rpi4_fan_control_debian12_and_older.sh`, which uses `pigpiod`. On Debian 13 use Option A of the [README](README.md).
+
 A lightweight, zero-overhead fan control script for the Raspberry Pi 4. It controls fan speed based on CPU temperature using a GPIO pin (PWM), ensuring silent operation at idle and smooth acoustic transitions under heavy loads.
 
 **Tested Hardware:** GeeekPi Aluminum Heatsink with PWM Controllable Fan (Pi 4 Armor Lite).
@@ -42,7 +44,7 @@ sudo systemctl enable --now pigpiod
 Download the control script directly to your local binaries folder:
 
 ```bash
-sudo curl -vlO [https://raw.githubusercontent.com/edino/rpi4_fan_control/main/rpi4_fan_control.sh](https://raw.githubusercontent.com/edino/rpi4_fan_control/main/rpi4_fan_control.sh) -o /usr/local/bin/rpi4_fan_control.sh
+sudo curl -vL https://raw.githubusercontent.com/edino/rpi4_fan_control/main/rpi4_fan_control_debian12_and_older.sh -o /usr/local/bin/rpi4_fan_control.sh
 ```
 
 ### 2. Make it executable
